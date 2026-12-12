@@ -1,0 +1,23 @@
+# 构建 / 自测产物
+_selftest/
+_worklog/
+_build/**/out*.html
+*.zip
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 临时预览
+http-*.log
+.preview/

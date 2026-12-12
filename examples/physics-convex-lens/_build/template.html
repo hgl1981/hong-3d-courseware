@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>凸透镜成像规律 · 3D 互动课件</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="vignette"></div>
+
+<!-- 顶栏：brand 文案按学科/篇目替换；tabs 由 UI 脚本动态生成 -->
+<header id="topbar">
+  <div id="brand">
+    <h1>主题名称 <em>·</em> 3D 互动</h1>
+    <small>学科 · 篇目 &nbsp;|&nbsp; 一句话导语</small>
+  </div>
+  <nav id="tabs"></nav>
+</header>
+
+<!-- 左侧内容栏：textBody 由模块数据驱动 -->
+<aside id="side">
+  <section class="panel" id="textPanel">
+    <div class="ph">内 容 · 研 读</div>
+    <div id="textBody"></div>
+  </section>
+</aside>
+
+<!-- 时间轴面板：适用于日出/反应过程/历史演化等，不需要可整段删 -->
+<div id="sunPanel">
+  <h4>时 间 · 演 化</h4>
+  <input type="range" id="sunRange" min="0" max="100" value="0" step="1">
+  <div class="ticks"><span>阶段一</span><span>阶段二</span><span>阶段三</span><span>阶段四</span><span>阶段五</span></div>
+  <div id="sunPhase"></div>
+</div>
+
+<!-- 探微镜：悬停词条看释义（文言字词 / 概念注释） -->
+<div id="lensWrap">
+  <div class="tip">◈ 探微镜 · 悬停高亮词查看释义</div>
+  <div id="lensText"></div>
+</div>
+<div id="lensTip"></div>
+
+<!-- 双轴图：时间/空间 × 情感/强度，按需保留 -->
+<div id="threadWrap">
+  <h4>脉 络 · 双 轴</h4>
+  <canvas id="threadCanvas"></canvas>
+</div>
+
+<!-- 检测区：由 QUIZ 数据渲染 -->
+<div id="quizWrap"></div>
+
+<!-- 热点卡片：点击 3D 场景热点时弹出 -->
+<div class="card" id="stationCard">
+  <span class="x">×</span>
+  <h4 id="cardTitle"></h4>
+  <div id="cardDesc"></div>
+</div>
+
+<div id="bottombar">
+  <button class="btn" id="btnPrev">‹ 上一模块</button>
+  <span id="hint">拖动旋转 · 滚轮缩放 · 抓住蜡烛沿光轴拖</span>
+  <button class="btn pri" id="btnNext">下一模块 ›</button>
+  <button class="btn" id="btnReset">重置视角</button>
+</div>
+
+<!-- 闯关挑战：全屏层。单人 6 关 / 双人 8 轮，由 UI 脚本驱动 -->
+<div id="gameLayer">
+  <div class="gWrap">
+    <div class="gBar">
+      <div class="gTitle">闯 关 挑 战</div>
+      <div class="gProg" id="gProg"></div>
+      <div class="gStat" id="gStat"></div>
+      <div class="gTimer"><i id="gTimerBar"></i></div>
+      <button class="gClose" id="gClose">退出 ✕</button>
+    </div>
+
+    <div class="gLobby" id="gLobby">
+      <h2>闯 关 挑 战</h2>
+      <p>凸透镜成像规律 · 10 道题库 · 20 秒一题</p>
+      <div class="gModes">
+        <div class="gm" data-mode="solo">单人闯关<span>3 颗心 · 6 关 · 答错扣心</span></div>
+        <div class="gm" data-mode="duo">双人 PK<span>轮流作答 · 各 4 题 · 比分定胜负</span></div>
+      </div>
+      <p class="gLobbyNote">键盘 1–4 选答案，Enter 进下一关，Esc 退出</p>
+    </div>
+
+    <div class="gPlay" id="gPlay">
+      <div class="gPlayers" id="gPlayers"></div>
+      <div class="gBody" id="gBody">
+        <div class="gQnum" id="gQnum"></div>
+        <div class="gStem" id="gStem"></div>
+        <div class="gOpts" id="gOpts"></div>
+        <div class="gFeed" id="gFeed"></div>
+        <button class="gNext" id="gNext">下一关 ›</button>
+      </div>
+    </div>
+
+    <div class="gOver" id="gOver"></div>
+  </div>
+</div>
+
+<div id="loading">
+  <div class="lt">3D 互动课件</div>
+  <div class="bar"><i></i></div>
+  <div class="ls">正在构建场景…</div>
+</div>
+
+<script>/*__THREE__*/</script>
+<script>/*__SCENE__*/</script>
+<script>/*__UI__*/</script>
+</body>
+</html>

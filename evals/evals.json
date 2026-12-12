@@ -1,0 +1,195 @@
+{
+  "skill": "hong-3d-courseware",
+  "version": "1.5.0",
+  "description": "触发与边界验收用例（覆盖八学科）；v1.2 增\"模块切换联动场景状态\"，v1.3 增\"3D 物体可 hover / 可拖拽反算\"，v1.4 增\"标注随参数联动\"，v1.5 增\"拖拽手感与小幅拖动\"",
+  "cases": [
+    {
+      "id": "pos-01",
+      "input": "用 3D 做一个《登泰山记》的课件",
+      "should_trigger": true,
+      "reason": "语文 + 3D 课件，明确命中"
+    },
+    {
+      "id": "pos-02",
+      "input": "帮我做个大航海时代的三维互动课件，能转能点",
+      "should_trigger": true,
+      "reason": "历史 + 三维互动"
+    },
+    {
+      "id": "pos-03",
+      "input": "做中国地形三级阶梯的立体演示网页",
+      "should_trigger": true,
+      "reason": "地理 + 立体演示（注意：涉中国地图须合规底图）"
+    },
+    {
+      "id": "pos-04",
+      "input": "把勾股定理做成能拖动拼图的 3D 几何演示",
+      "should_trigger": true,
+      "reason": "数学 + 3D 几何 + 拖拽"
+    },
+    {
+      "id": "pos-05",
+      "input": "做一个凸透镜成像规律的虚拟实验课件",
+      "should_trigger": true,
+      "reason": "物理 + 虚拟实验"
+    },
+    {
+      "id": "pos-06",
+      "input": "酸碱中和反应的 3D 演示，要能看到颜色变化",
+      "should_trigger": true,
+      "reason": "化学 + 反应过程可视化"
+    },
+    {
+      "id": "pos-07",
+      "input": "线粒体结构的可旋转三维模型课件",
+      "should_trigger": true,
+      "reason": "生物 + 三维结构"
+    },
+    {
+      "id": "pos-08",
+      "input": "帮我做一下《赤壁赋》的互动课件",
+      "should_trigger": true,
+      "reason": "语文篇目，未提 3D 但按规则也应触发（可先确认是否需要 3D）"
+    },
+    {
+      "id": "pos-09",
+      "input": "把等高线和分层设色做成能转着看的地形剖面",
+      "should_trigger": true,
+      "reason": "地理 + 地形元件（§30 分层设色、§8 剖面切开）"
+    },
+    {
+      "id": "pos-10",
+      "input": "单摆周期和摆长的关系，做成能调摆长的演示",
+      "should_trigger": true,
+      "reason": "物理 + 参数滑块（§15 单摆，T=2π√(L/g)）"
+    },
+    {
+      "id": "pos-11",
+      "input": "电解水实验的三维演示，要看到两极气泡和气体体积比 2:1",
+      "should_trigger": true,
+      "reason": "化学 + 气泡元件 + 定量现象（§12/§18）"
+    },
+    {
+      "id": "pos-12",
+      "input": "植物细胞结构的三维课件，能切开看液泡和叶绿体",
+      "should_trigger": true,
+      "reason": "生物 + 剖面与细胞器（§21/§22）"
+    },
+    {
+      "id": "pos-13",
+      "input": "二次函数图像随 a、b、c 变化的立体演示",
+      "should_trigger": true,
+      "reason": "数学 + 参数曲面/滑块（§26/§9）"
+    },
+    {
+      "id": "pos-14",
+      "input": "做一个碳中和主题的跨学科 3D 教学演示",
+      "should_trigger": true,
+      "reason": "跨学科（地理+化学+生物），按内容占比选主模板"
+    },
+    {
+      "id": "pos-15",
+      "input": "把宪法是国家的根本法做成 3D 课件，能看到法律体系的层级",
+      "should_trigger": true,
+      "reason": "政治 + 制度层级模板（§33 法律金字塔、§34 宪法典籍）"
+    },
+    {
+      "id": "pos-16",
+      "input": "课件里再加一个课堂检测，要能单人闯关，也能两个人 PK",
+      "should_trigger": true,
+      "reason": "3D 课件的迭代请求（全屏闯关模块，见 interactions 第 15 节；注意题干里的 < 要转义）"
+    },
+    {
+      "id": "pos-17",
+      "input": "我拖动模型的时候，图上那几个数字和标注要跟着变",
+      "should_trigger": true,
+      "reason": "参数联动标注（syncModuleLabels，见 interactions 第 14 节）"
+    },
+    {
+      "id": "neg-01",
+      "input": "帮我把这份教案做成 PPT",
+      "should_trigger": false,
+      "reason": "要 PPT，不是 3D 网页课件"
+    },
+    {
+      "id": "neg-02",
+      "input": "做一个《祝福》的分页 HTML 课件，要能翻页",
+      "should_trigger": false,
+      "reason": "纯 2D 分页课件，应走 2D 课件类 skill"
+    },
+    {
+      "id": "neg-03",
+      "input": "帮我写一篇《登泰山记》的教学设计",
+      "should_trigger": false,
+      "reason": "文字教学设计，不涉及课件制作"
+    },
+    {
+      "id": "neg-04",
+      "input": "把这个 PPT 转成 PDF",
+      "should_trigger": false,
+      "reason": "格式转换，与 3D 课件无关"
+    },
+    {
+      "id": "neg-05",
+      "input": "解释一下什么是 Three.js",
+      "should_trigger": false,
+      "reason": "纯知识问答，不产出课件"
+    },
+    {
+      "id": "neg-06",
+      "input": "做一个英语单词记忆小游戏",
+      "should_trigger": false,
+      "reason": "游戏类，不是学科 3D 课件"
+    },
+    {
+      "id": "neg-07",
+      "input": "帮我解释一下光合作用的原理",
+      "should_trigger": false,
+      "reason": "纯讲解，不产课件"
+    },
+    {
+      "id": "neg-08",
+      "input": "做一个 3D 跑酷小游戏",
+      "should_trigger": false,
+      "reason": "游戏，非教学课件"
+    },
+    {
+      "id": "neg-09",
+      "input": "帮我生成一张泰山的 3D 风格图片",
+      "should_trigger": false,
+      "reason": "要图片，走图像生成，不是交互课件"
+    },
+    {
+      "id": "neg-10",
+      "input": "帮我出 10 道物理选择题",
+      "should_trigger": false,
+      "reason": "出题任务，不涉及 3D 场景"
+    }
+  ],
+  "acceptance": {
+    "must_have": [
+      "产物为单个 .html，双击可开",
+      "Three.js 内嵌，无 CDN",
+      "默认视角可见主体",
+      "每个知识点模块切换时 3D 模型本身有肉眼可辨变化（显隐/高亮/参数预设/动画/标注≥2类），非只换镜头",
+      "可操作物体有 hover 反馈（放大/发光+手型光标）与拾取代理；直接拖拽后右侧读数与滑块同帧变化，且数值可被公式复核",
+      "拖拽用像素增量→世界量映射：小幅拖动 30px 时读数按比例微变，无\"不动\"或\"一跳到底\"",
+      "拖拽期间 3D 标注的数值与站位同步更新（syncModuleLabels），且不越出两侧面板之间的安全区",
+      "题干/选项/解析中的 < 已转义，长句完整显示",
+      "至少一个可交互点（热点/时间轴/拖拽/滑块/剖面）",
+      "含教学内容（非纯场景展示）",
+      "学科内容过 accuracy.md 核查，示意处已标注",
+      "画面读数由公式/几何真算，非写死",
+      "政治内容按教材与法律原文表述，不做个人政治评价"
+    ],
+    "must_not": [
+      "外链 script / 图片",
+      "落点硬编码盘符或个人绝对路径",
+      "编造原文/数据/史实/化学式/结构名",
+      "手绘中国国界等不合规地图",
+      "把示意包装成精确数据",
+      "切 tab 只改相机 orbit、模型纹丝不动（假交互）",
+      "参数只能从网页滑块改、3D 物体抓不住也拖不动（hover 无任何反馈）"
+    ]
+  }
+}

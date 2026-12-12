@@ -1,0 +1,17 @@
+# 统一切成 LF，避免 Windows 下 CRLF 混入把单文件课件的体积/校验搞乱
+* text=auto eol=lf
+
+# 源码与文档是纯文本，按文本处理
+*.md      text eol=lf
+*.py      text eol=lf
+*.js      text eol=lf
+*.css     text eol=lf
+*.html    text eol=lf
+*.json    text eol=lf
+*.yml     text eol=lf
+
+# Three.js 是单行压缩库，GitHub 不把它当代码统计（避免语言占比失真）
+assets/three.r150.min.js  linguist-vendored linguist-generated=true
+
+# 示例成品是构建产物，diff 无意义
+examples/*/*.html  linguist-generated=true

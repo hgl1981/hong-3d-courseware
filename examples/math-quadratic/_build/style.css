@@ -1,0 +1,201 @@
+/* 3D 互动课件 · 通用视觉层（全学科）
+   古卷夜山风格：墨蓝夜空 / 宣纸米黄 / 朱砂点题 / 细金线框
+   理化生课件可在自己的 style.css 里覆盖 :root 变量换冷调中性色 */
+:root{
+  --ink:#0b1018; --ink2:#131c28;
+  --paper:#f2e6c8; --paper2:#e2d1ab;
+  --gold:#d9a548; --gold-dim:rgba(217,165,72,.45);
+  --cinnabar:#b3382e; --jade:#7fa894;
+  --panel:rgba(14,20,30,.82); --line:rgba(217,165,72,.28);
+  --shadow:0 10px 40px rgba(0,0,0,.55);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--ink);
+  font-family:"KaiTi","STKaiti","楷体","Songti SC",serif;
+  color:var(--paper);user-select:none;-webkit-user-select:none}
+canvas{display:block}
+#stage{position:fixed;inset:0}
+#vignette{position:fixed;inset:0;pointer-events:none;z-index:2;
+  background:radial-gradient(ellipse at 50% 42%,transparent 40%,rgba(4,7,12,.55) 100%)}
+
+/* ---------- 顶栏 ---------- */
+#topbar{position:fixed;left:0;right:0;top:0;height:74px;z-index:20;
+  display:flex;align-items:center;gap:26px;padding:0 30px;
+  background:linear-gradient(180deg,rgba(8,12,19,.94),rgba(8,12,19,.55) 75%,transparent);
+  border-bottom:1px solid var(--line)}
+#brand{flex:0 0 auto;display:flex;flex-direction:column;gap:2px}
+#brand h1{font-size:27px;font-weight:normal;letter-spacing:.22em;color:var(--paper);
+  text-shadow:0 2px 16px rgba(0,0,0,.8)}
+#brand h1 em{font-style:normal;color:var(--gold)}
+#brand small{font:13px "KaiTi","STKaiti",serif;letter-spacing:.34em;color:var(--paper2);opacity:.72}
+#tabs{flex:1;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.tab{position:relative;padding:9px 15px;cursor:pointer;font-size:15px;letter-spacing:.12em;
+  color:var(--paper2);opacity:.62;border:1px solid transparent;border-radius:2px;
+  transition:all .35s;white-space:nowrap}
+.tab:hover{opacity:.95;color:var(--paper);border-color:var(--line)}
+.tab.active{opacity:1;color:#fff2d6;border-color:var(--gold-dim);
+  background:linear-gradient(180deg,rgba(179,56,46,.30),rgba(179,56,46,.06));
+  box-shadow:0 0 18px rgba(217,165,72,.15) inset}
+.tab.active::after{content:"";position:absolute;left:50%;bottom:-7px;width:5px;height:5px;
+  background:var(--cinnabar);transform:translateX(-50%) rotate(45deg);box-shadow:0 0 10px var(--cinnabar)}
+
+/* ---------- 侧栏 ---------- */
+#side{position:fixed;left:26px;top:96px;bottom:80px;width:326px;z-index:15;
+  display:flex;flex-direction:column;gap:12px;pointer-events:none}
+.panel{pointer-events:auto;background:var(--panel);border:1px solid var(--line);
+  border-radius:3px;box-shadow:var(--shadow);backdrop-filter:blur(7px);
+  overflow:hidden;transition:opacity .4s,transform .4s}
+.panel .ph{padding:11px 17px;font-size:14px;letter-spacing:.28em;color:var(--gold);
+  border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(217,165,72,.10),transparent)}
+.panel .pb{padding:15px 18px}
+#textPanel{flex:1;min-height:0;display:flex;flex-direction:column}
+#textBody{flex:1;min-height:0;overflow-y:auto;padding:16px 20px;line-height:2.05;
+  font-size:16px;color:var(--paper2);letter-spacing:.04em}
+#textBody::-webkit-scrollbar{width:5px}
+#textBody::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:3px}
+#textBody h3{font-size:19px;color:var(--paper);font-weight:normal;letter-spacing:.1em;
+  margin:2px 0 12px;padding-bottom:9px;border-bottom:1px dashed var(--line)}
+#textBody p{margin:0 0 10px;text-indent:2em}
+#textBody p.noind{text-indent:0}
+#textBody .hl{color:#ffdc92;background:rgba(217,165,72,.13);padding:0 3px;border-radius:2px;
+  cursor:pointer;border-bottom:1px dotted var(--gold)}
+#textBody .hl:hover{background:rgba(217,165,72,.3)}
+#textBody .note{font-size:14px;color:var(--jade);line-height:1.75}
+#textBody .quote{border-left:2px solid var(--cinnabar);padding-left:13px;color:var(--paper);
+  text-indent:0;margin:8px 0 14px;font-size:17px}
+#textBody .sig{text-align:right;text-indent:0;color:var(--gold);font-size:15px;margin-top:14px}
+
+/* ---------- 底部控制条 ---------- */
+#bottombar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:20;
+  display:flex;align-items:center;gap:12px;padding:9px 16px;
+  background:var(--panel);border:1px solid var(--line);border-radius:30px;
+  box-shadow:var(--shadow);backdrop-filter:blur(7px)}
+.btn{padding:8px 19px;cursor:pointer;font:15px "KaiTi","STKaiti",serif;letter-spacing:.14em;
+  color:var(--paper);background:rgba(255,255,255,.04);border:1px solid var(--gold-dim);
+  border-radius:20px;transition:all .3s;white-space:nowrap}
+.btn:hover{background:rgba(217,165,72,.18);border-color:var(--gold);color:#fff2d6}
+.btn.pri{background:linear-gradient(180deg,rgba(179,56,46,.8),rgba(120,36,28,.8));
+  border-color:rgba(255,180,150,.5)}
+.btn.pri:hover{filter:brightness(1.18)}
+#hint{font-size:13px;letter-spacing:.1em;color:var(--paper2);opacity:.7;padding:0 6px;white-space:nowrap}
+
+/* ---------- 通用浮层卡片 ---------- */
+.card{position:fixed;z-index:30;background:rgba(11,16,24,.95);border:1px solid var(--gold-dim);
+  border-radius:4px;box-shadow:var(--shadow);padding:18px 22px;max-width:min(560px,80vw);
+  opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s;pointer-events:none}
+.card.on{opacity:1;transform:translateY(0);pointer-events:auto}
+.card h4{font-size:19px;font-weight:normal;color:var(--gold);letter-spacing:.14em;margin-bottom:10px}
+.card p{font-size:15px;line-height:1.9;color:var(--paper2)}
+.card .x{position:absolute;right:12px;top:9px;cursor:pointer;color:var(--paper2);opacity:.5;font-size:20px}
+.card .x:hover{opacity:1}
+#stationCard{left:50%;top:50%;transform:translate(-50%,-42%)}
+#stationCard.on{transform:translate(-50%,-50%)}
+
+/* ---------- 日出时间轴 ---------- */
+#sunPanel{position:fixed;right:28px;top:96px;width:290px;z-index:16;
+  background:var(--panel);border:1px solid var(--line);border-radius:3px;
+  box-shadow:var(--shadow);padding:16px 18px;display:none}
+#sunPanel.on{display:block}
+#sunPanel h4{font-size:15px;color:var(--gold);letter-spacing:.2em;font-weight:normal;margin-bottom:12px}
+#sunRange{width:100%;accent-color:var(--cinnabar);cursor:pointer}
+#sunPhase{margin-top:12px;font-size:15px;line-height:1.85;color:var(--paper2);min-height:76px}
+#sunPhase b{color:#ffdc92;font-weight:normal}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--paper2);opacity:.6;margin-top:4px}
+
+/* ---------- 字词探微镜 ---------- */
+#lensWrap{position:fixed;right:28px;top:96px;width:min(560px,46vw);z-index:16;
+  background:var(--panel);border:1px solid var(--line);border-radius:3px;
+  box-shadow:var(--shadow);padding:14px 16px;display:none}
+#lensWrap.on{display:block}
+#lensWrap .tip{font-size:13px;color:var(--gold);letter-spacing:.1em;margin-bottom:9px}
+#lensText{position:relative;line-height:2.15;font-size:17px;color:var(--paper2);
+  letter-spacing:.06em;padding:8px 6px;cursor:crosshair}
+#lensText .w{cursor:crosshair}
+#lensText .w:hover{color:#ffe1a0}
+#lensTip{position:fixed;z-index:40;pointer-events:none;display:none;
+  max-width:270px;padding:10px 14px;background:rgba(11,16,24,.97);
+  border:1px solid var(--gold);border-radius:3px;box-shadow:var(--shadow);
+  font-size:14px;line-height:1.75;color:var(--paper2)}
+#lensTip b{display:block;color:#ffdc92;font-size:16px;font-weight:normal;margin-bottom:4px}
+
+/* ---------- 文意脉络 ---------- */
+#threadWrap{position:fixed;right:28px;top:96px;width:min(500px,44vw);z-index:16;
+  background:var(--panel);border:1px solid var(--line);border-radius:3px;
+  box-shadow:var(--shadow);padding:16px 18px;display:none}
+#threadWrap.on{display:block}
+#threadWrap h4{font-size:15px;color:var(--gold);letter-spacing:.2em;font-weight:normal;margin-bottom:12px}
+#threadCanvas{width:100%;height:300px;display:block}
+
+/* ---------- 课堂检测 ---------- */
+#quizWrap{position:fixed;right:28px;top:96px;width:min(500px,44vw);max-height:calc(100vh - 190px);
+  overflow-y:auto;z-index:16;background:var(--panel);border:1px solid var(--line);
+  border-radius:3px;box-shadow:var(--shadow);padding:16px 18px;display:none}
+#quizWrap.on{display:block}
+#quizWrap::-webkit-scrollbar{width:5px}
+#quizWrap::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:3px}
+#quizWrap h4{font-size:15px;color:var(--gold);letter-spacing:.2em;font-weight:normal;margin-bottom:14px}
+.quiz{margin-bottom:18px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+.quiz .q{font-size:15px;line-height:1.7;color:var(--paper);margin-bottom:9px}
+.quiz .q b{color:var(--gold);font-weight:normal}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{padding:7px 12px;font-size:14px;color:var(--paper2);border:1px solid var(--line);
+  border-radius:2px;cursor:pointer;transition:all .25s}
+.opt:hover{border-color:var(--gold);color:var(--paper)}
+.opt.sel{background:rgba(217,165,72,.18);border-color:var(--gold)}
+.opt.right{background:rgba(127,168,148,.25);border-color:var(--jade);color:#dff3e8}
+.opt.wrong{background:rgba(179,56,46,.25);border-color:var(--cinnabar);color:#ffd9d2}
+.exp{margin-top:8px;font-size:13px;line-height:1.7;color:var(--jade);display:none}
+.exp.on{display:block}
+#quizScore{font-size:16px;color:var(--gold);letter-spacing:.1em;margin-top:4px}
+
+/* ---------- 加载态 ---------- */
+#loading{position:fixed;inset:0;z-index:100;background:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  transition:opacity .9s}
+#loading.done{opacity:0;pointer-events:none}
+#loading .lt{font-size:30px;letter-spacing:.35em;color:var(--paper)}
+#loading .ls{font-size:14px;letter-spacing:.3em;color:var(--gold);opacity:.8}
+#loading .bar{width:220px;height:2px;background:rgba(217,165,72,.2);overflow:hidden}
+#loading .bar i{display:block;height:100%;width:40%;background:var(--gold);
+  animation:ld 1.2s ease-in-out infinite}
+@keyframes ld{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:960px){
+  #topbar{height:104px;flex-wrap:wrap;padding:8px 14px;gap:6px;align-content:center}
+  #brand h1{font-size:20px}
+  #brand small{font-size:11px}
+  #tabs{justify-content:flex-start;flex-wrap:wrap;gap:3px}
+  .tab{padding:5px 9px;font-size:12px}
+  .tab.active::after{bottom:-4px}
+  #side{left:12px;top:112px;bottom:70px;width:min(340px,46vw)}
+  #textBody{font-size:14px;line-height:1.8;padding:12px 14px}
+  #textBody h3{font-size:16px}
+  #sunPanel,#lensWrap,#threadWrap,#quizWrap{right:12px;top:112px;bottom:70px;
+    width:min(440px,48vw);max-height:none;overflow-y:auto}
+  #lensText{font-size:15px;line-height:1.9}
+  #threadCanvas{height:220px}
+  #bottombar{bottom:10px;padding:6px 10px;gap:6px}
+  .btn{padding:6px 12px;font-size:13px}
+  #hint{display:none}
+}
+@media(max-width:600px){
+  #side{left:8px;top:150px;width:52vw;bottom:64px}
+  #sunPanel,#lensWrap,#threadWrap,#quizWrap{right:8px;top:150px;width:44vw;bottom:64px}
+  #brand small{display:none}
+}
+
+/* ---------- 数学课件专用：参数控制台 / 实时读数 ---------- */
+#sunPanel{width:336px}
+.pctl{display:flex;align-items:center;gap:8px;margin:9px 0;font-size:14px}
+.pctl label{flex:0 0 70px;color:var(--paper2);white-space:nowrap}
+.pctl input{flex:1;min-width:0;accent-color:var(--cinnabar);cursor:pointer}
+.pctl span{flex:0 0 38px;text-align:right;color:#ffdc92;font-family:Consolas,monospace}
+#readOut{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.ro{display:flex;justify-content:space-between;gap:10px;font-size:14px;line-height:1.95;color:var(--paper2)}
+.ro b{color:#ffdc92;font-weight:normal}
+
+/* 修正：概念速查与控制台同处右上会互相遮挡，移到右下 */
+#lensWrap{top:auto;bottom:88px}
+@media(max-width:960px){#lensWrap{top:auto;bottom:78px}}
+@media(max-width:600px){#lensWrap{top:auto;bottom:72px}}

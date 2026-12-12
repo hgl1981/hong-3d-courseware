@@ -1,0 +1,96 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    name: 结构校验与可重建性
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Python 脚本语法
+        run: python -m py_compile scripts/build.py scripts/check.py
+
+      - name: 示例源码 JS 语法
+        run: |
+          set -e
+          for f in examples/*/_build/*.js; do
+            echo "--> $f"
+            node --check "$f"
+          done
+
+      - name: 校验已提交的成品
+        run: |
+          set -e
+          fail=0
+          for f in examples/*/*.html; do
+            echo "=== $f"
+            python scripts/check.py "$f" || rc=$?
+            rc=${rc:-0}
+            if [ "$rc" -eq 1 ]; then
+              echo "::error file=$f::结构校验存在致命问题"
+              fail=1
+            elif [ "$rc" -eq 2 ]; then
+              echo "::warning file=$f::结构校验通过但有警告"
+            fi
+            rc=0
+          done
+          exit $fail
+
+      - name: 从源码重建（证明 build.py 仍然可用）
+        run: |
+          set -e
+          mkdir -p /tmp/rebuild
+          for d in examples/*/_build; do
+            name=$(basename "$(dirname "$d")")
+            echo "=== rebuild $name"
+            python scripts/build.py --src "$d" --out "/tmp/rebuild/$name.html" \
+                                    --three assets/three.r150.min.js
+            python scripts/check.py "/tmp/rebuild/$name.html" || rc=$?
+            rc=${rc:-0}
+            if [ "$rc" -eq 1 ]; then exit 1; fi
+          done
+
+      - name: 文档链接自检（相对链接不得指向不存在的文件）
+        run: |
+          python - <<'PY'
+          import os, re, sys
+          root = os.getcwd()
+          bad = []
+          for dirpath, _, files in os.walk(root):
+              if any(p in dirpath for p in ('.git', 'node_modules')):
+                  continue
+              for fn in files:
+                  if not fn.endswith('.md'):
+                      continue
+                  p = os.path.join(dirpath, fn)
+                  txt = open(p, encoding='utf-8').read()
+                  for m in re.finditer(r'\]\(([^)\s]+)\)', txt):
+                      t = m.group(1)
+                      if t.startswith(('http://', 'https://', '#', 'mailto:')):
+                          continue
+                      t = t.split('#')[0]
+                      if not t:
+                          continue
+                      full = os.path.normpath(os.path.join(dirpath, t))
+                      if not os.path.exists(full):
+                          bad.append(f"{os.path.relpath(p, root)} -> {t}")
+          if bad:
+              print("断链：")
+              [print('  ' + b) for b in bad]
+              sys.exit(1)
+          print("文档链接全部可解析")
+          PY
