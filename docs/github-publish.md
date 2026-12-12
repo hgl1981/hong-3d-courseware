@@ -5,30 +5,19 @@
 
 ---
 
-## 一、先改掉占位符
+## 一、用户名已就位
 
-README 里有一处 `YOUR_GITHUB_NAME` 占位符（在"快速开始"的 clone 命令里），换成你的 GitHub 用户名：
+README 的 clone 地址已写成 `https://github.com/hgl1981/hong-3d-courseware.git`，
+换账号时把这两处一起替换即可（`README.md` 与 `docs/github-publish.md`）：
 
 ```bash
-# 在仓库根目录执行，把 xxx 换成你的 GitHub 用户名
-python - <<'PY'
-import io, os, re
-name = "xxx"                      # ← 改这里
-for fn in ("README.md", "README.en.md"):
-    if not os.path.isfile(fn):
-        continue
-    s = io.open(fn, encoding="utf-8").read()
-    s2 = re.sub(r"YOUR_GITHUB_NAME", name, s)
-    if s2 != s:
-        io.open(fn, "w", encoding="utf-8").write(s2)
-        print("updated", fn)
-PY
+grep -rn "github.com/hgl1981" --include="*.md" .
 ```
 
-顺手检查有没有漏网的占位符与个人路径：
+确认没有漏网的占位符与个人路径：
 
 ```bash
-grep -rn "YOUR_GITHUB_NAME\|H:\\\\workbuddy\|C:\\\\Users" --include="*.md" . | grep -v "^./docs/github-publish.md"
+grep -rn "YOUR_GITHUB_NAME\|H:\\workbuddy\|C:\\Users" --include="*.md" . | grep -v "^./docs/github-publish.md"
 ```
 
 ---
@@ -39,17 +28,21 @@ grep -rn "YOUR_GITHUB_NAME\|H:\\\\workbuddy\|C:\\\\Users" --include="*.md" . | g
 
 | 字段 | 填什么 |
 |---|---|
-| Repository name | `hong-3d-courseware` |
-| Description | `把任意学科知识点做成一页能拖能点的单文件 3D 互动课件 · Agent Skill` |
-| Visibility | Public（要给人用就公开） |
-| Initialize this repository with | **什么都不要勾**（README / .gitignore / license 我们都有了，勾了会冲突） |
+| **Owner** | 你的账号（`hgl1981`），不用动 |
+| **Repository name** | `hong-3d-courseware` |
+| **Description** | `把任意学科知识点做成一页能拖能点的单文件 3D 互动课件 · Agent Skill` |
+| **Choose visibility** | `Public` |
+| **Add README** | **Off** —— 仓库里已有 README，勾了首次 push 会冲突 |
+| **Add .gitignore** | **No .gitignore** —— 已自带，且是按本项目定制过的 |
+| **Add license** | **No license** —— 已有 MIT `LICENSE`，勾了会多出一份 |
+| **Choose hash algorithm** | 保持 `SHA-1`（默认；改成 SHA-256 会让部分老工具链不认） |
 
 ## 三、推送
 
 ```bash
 # 二选一：HTTPS（要 Personal Access Token）或 SSH
-git remote add origin https://github.com/xxx/hong-3d-courseware.git
-# git remote add origin git@github.com:xxx/hong-3d-courseware.git
+git remote add origin https://github.com/hgl1981/hong-3d-courseware.git
+# git remote add origin git@github.com:hgl1981/hong-3d-courseware.git
 
 git branch -M main
 git push -u origin main

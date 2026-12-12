@@ -127,7 +127,7 @@
 ### 1. 装进你的 Agent
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_NAME/hong-3d-courseware.git
+git clone https://github.com/hgl1981/hong-3d-courseware.git
 ```
 
 然后把整个目录放进平台对应的 skills 目录：
